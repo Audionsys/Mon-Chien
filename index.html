@@ -429,7 +429,7 @@
 } }catch(e){}</script>
 <script>
 // Anonyme Nutzungsstatistik (nur Zählimpuls „geöffnet“, keine Cookies/IP) – zählt nur auf *.audionsys.de
-(function () { try { if (/(^|\.)audionsys\.de$/.test(location.hostname)) fetch("https://audionsys.de/stats/hit.php?a=chien&e=open", { mode: "cors", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} })();
+(function () { try { if (/(^|\.)audionsys\.de$/.test(location.hostname)) fetch("https://audionsys.de/stats/hit.php?a=chien&e=open" + (function(){try{var q="";var r=document.referrer?new URL(document.referrer).hostname:"";if(r&&r!==location.hostname)q+="&r="+encodeURIComponent(r.replace(/^www\./,""));if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone)q+="&p=1";q+="&w="+Math.round(Math.min(screen.width,screen.height)>0?Math.max(innerWidth,1):0);if(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)q+="&t=1";return q}catch(e){return""}})(), { mode: "cors", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} })();
 </script>
 </body>
 </html>
