@@ -427,5 +427,9 @@
   navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!had||window.__updShown) return; window.__updShown=1;
     const b=document.createElement("button"); b.id="updBtn"; b.textContent="✨ Neue Version da – tippen zum Aktualisieren"; b.onclick=()=>location.reload(); document.body.appendChild(b); });
 } }catch(e){}</script>
+<script>
+// Anonyme Nutzungsstatistik (nur Zählimpuls „geöffnet“, keine Cookies/IP) – zählt nur auf *.audionsys.de
+(function () { try { if (/(^|\.)audionsys\.de$/.test(location.hostname)) fetch("https://audionsys.de/stats/hit.php?a=chien&e=open", { mode: "cors", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {} })();
+</script>
 </body>
 </html>
